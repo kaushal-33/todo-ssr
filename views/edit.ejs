@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Task</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-gray-100 p-10">
+
+    <div class="max-w-xl mx-auto bg-gray-900 p-8 rounded-2xl shadow-lg border border-green-900/40">
+
+        <h1 class="text-3xl font-bold mb-6 text-green-400 text-center">Edit Task</h1>
+
+        <form action="/update-task" method="POST" class="space-y-5">
+
+            <input type="hidden" name="id" value="<%= task.id %>">
+
+            <div>
+                <label class="text-gray-300">Task Name</label>
+                <input type="text" name="task" value="<%= task.task %>" required
+                    class="w-full mt-2 px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:border-green-500">
+            </div>
+
+            <div>
+                <label class="text-gray-300">Priority</label>
+                <select name="priority" required
+                    class="w-full mt-2 px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 text-gray-200 focus:border-green-500 focus:outline-none">
+
+                    <option value="high" <%=task.priority==="high" ? "selected" : "" %>>High</option>
+                    <option value="medium" <%=task.priority==="medium" ? "selected" : "" %>>Medium</option>
+                    <option value="low" <%=task.priority==="low" ? "selected" : "" %>>Low</option>
+
+                </select>
+            </div>
+
+            <button class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold">
+                Update Task
+            </button>
+
+        </form>
+
+        <div class="text-center mt-6">
+            <a href="/" class="text-green-400 hover:underline">Back to Home</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
